@@ -136,11 +136,11 @@ subprocess loads the module without HA. Existing 0.3.0 runtime behavior is uncha
 4. Implement C/D/E's snapshot-consistent provisional current-hour/EOD valuation,
    price-only learning revisions and coherent statuses/docs. Preserve existing
    estimated-cost subset meanings; do not migrate by guessing historical energy.
-5. Keep the [planner-horizon design/reproduction](comed-planner-horizon.md) separate.
+5. Keep the planner-horizon design/reproduction (separate PR #30) separate.
    No optimizer, control policy, cutoff or mode hysteresis is changed here.
 
 No version bump, HA deployment/restart, equipment changes or release are part of
 this stage. Commits and a draft PR package the foundation for review; they do not
 activate it or authorize deployment. Full validation results belong in the
-repository review record; a deliberately xfailed desired-invariance planner test
-is an open gate, not a fix.
+repository review record. The planner-horizon gate, including its deliberately
+xfailed desired-invariance test, lives in separate PR #30 and is not a fix.

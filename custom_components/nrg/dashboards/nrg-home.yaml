@@ -1338,7 +1338,7 @@ views:
       show_icon: false
       tap_action:
         action: url
-        url_path: /nrg-planner/guide.html?v=de001b6a58f4
+        url_path: /nrg-planner/guide.html?v=3b3c902e82ef
       grid_options:
         columns: full
   - type: grid
