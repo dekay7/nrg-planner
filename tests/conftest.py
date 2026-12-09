@@ -36,8 +36,12 @@ async def hass(tmp_path):
     from homeassistant.config_entries import ConfigEntries
     from homeassistant.loader import async_setup as setup_loader
     instance = HomeAssistant(str(tmp_path))
+    from homeassistant.helpers import frame
+    if hasattr(frame, "async_setup"):
+        frame.async_setup(instance)  # HA 2026.11 requires the frame helper for runtime reports
     await instance.config.async_set_time_zone("America/Chicago")
     instance.config_entries = ConfigEntries(instance, {})
+    await instance.config_entries.async_initialize()  # HA 2026.11 entity registry waits for this
     (tmp_path / "custom_components").symlink_to(Path(__file__).resolve().parents[1] / "custom_components", target_is_directory=True)
     setup_loader(instance)
     from homeassistant.helpers import entity_registry, device_registry, area_registry, floor_registry, label_registry

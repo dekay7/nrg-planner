@@ -1,6 +1,7 @@
 """Release metadata and restoration of invented previous-release HA stores."""
 from datetime import datetime, timedelta
 import json
+import re
 from pathlib import Path
 import time
 
@@ -17,7 +18,9 @@ def test_release_versions_and_ha_baseline_are_aligned():
     hacs = json.loads((ROOT / "hacs.json").read_text())
     assert manifest["version"] == VERSION
     assert f"version {VERSION}." in (ROOT / "README.md").read_text()
-    assert f"homeassistant=={hacs['homeassistant']}" in (ROOT / "requirements-dev.txt").read_text()
+    pinned = re.search(r"^homeassistant==([\d.]+)$", (ROOT / "requirements-dev.txt").read_text(), re.M).group(1)
+    as_tuple = lambda version: tuple(int(part) for part in version.split("."))
+    assert as_tuple(pinned) >= as_tuple(hacs["homeassistant"])  # dev runtime may be newer than the supported minimum
     assert f"Home Assistant **{hacs['homeassistant']} or newer**" in (ROOT / "README.md").read_text()
 
 
