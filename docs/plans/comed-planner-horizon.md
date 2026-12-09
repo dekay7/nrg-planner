@@ -1,9 +1,8 @@
 # Separate ComEd planner-horizon review gate
 
-**Open design gate, no correction implemented.** Companion to the
-[accounting handoff](comed-hourly-accounting.md) and
-[source verification](comed-source-verification.md). This is intentionally separate
-from the pure provider foundation and from any later accounting migration.
+**Open design gate, no correction implemented.** Found while preparing the ComEd
+hourly-accounting work (draft PR #19). This is intentionally separate from that
+provider foundation and from any later accounting migration.
 
 ## Existing regressions reviewed
 
