@@ -508,6 +508,50 @@ data or credentials belong in this public record. Automated installed-version an
 persistence checks do not constitute an installed-browser walkthrough or independent
 verification of physical-equipment response. Those limits remain explicit in the
 release notes. Published tags stay fixed.
+## ComEd hourly foundation and separate horizon gate — unreleased, 2026-10-25
+
+Started from `31303b8` / 0.3.0; the baseline passes **577 tests**. Public source
+verification supports interval-start UTC five-minute identities and Central
+inclusive queries, but does not establish a billing-final hourly series, exact
+feed-to-tariff equivalence or a universal net-metering class. The API terms also
+restrict permanent copies/cache retention, and a sampled response supplies no
+cache lifetime. Permitted retention and ambiguous-DST catch-up behavior remain
+open gates. Detailed evidence and the remaining staged work are recorded in
+`docs/plans/comed-source-verification.md`; the handoff is not declared complete.
+
+Only the pure, standard-library parser and bounded **in-memory** hourly model are
+implemented. They are not imported by runtime, expose no Store/serialization API,
+and activate no new polling, persistent history, cost corrections, learning or
+controls. Invented regressions cover equal-weight hourly arithmetic, interval
+completeness, inclusive boundaries, corrections/idempotence, precision, signed
+rates, malformed responses, bounded retention and real 23/25-hour DST days. Source
+verification has not copied provider responses or household data into fixtures.
+Existing settings, learning, legacy costs, storage version, fallback continuity,
+Observation defaults and every control safeguard remain unchanged. No version is
+bumped and no release or live deployment is performed.
+
+A separate planner-horizon defect (a modeled first action changing from serve to
+hold, and an invented EOD total moving by **49 cents**, despite identical numerical
+prices/current feasible actions) was found alongside this work. Its reproduction,
+strict-xfail test and design gate are tracked in separate PR #30; this change
+includes no planner reproduction or correction. Neither `trusted_prefix()` nor
+optimizer, reserve, cutoff, fallback or command policies are changed.
+
+Local verification on Python 3.14.9 / HA 2026.11.2 passes **708 tests** (no expected
+failures) after rebasing onto 0.4.0 main; the planner-horizon reproduction and its
+one expected failure are in PR #30. Ruff's configured `F` rules,
+dependency consistency, privacy/history, whitespace and deterministic UI/brand
+rebuilds pass. The existing 12-scenario invented simulation sweep completes with
+no physical/request invariant violations or missed EV departures. It exercises
+the unchanged runtime-independent planner, not a newly integrated hourly ledger
+or live equipment, and demonstrates no real-home savings/accuracy improvement.
+
+The dependency audit still fails on the same **38 HA-managed advisories**: 37 in
+Pillow 12.3.0 and one in uv 0.12.23. No dependencies, overrides or advisory
+exclusions change. Hosted validation and independent review are not claimed.
+Provider polling/persistence, hourly energy migration/reconciliation, consistent
+current-hour/EOD valuation and price-learning integration are deliberately deferred
+behind the source/retention review gate. Existing cost totals are **not yet fixed**.
 
 ## Publication decision — 2026-10-20
 
